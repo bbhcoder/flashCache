@@ -1,11 +1,11 @@
 [package]
 name = "flash-cache-bench"
+version = "0.1.0"
+edition = "2021"
+authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 description = "Stress testing and benchmark tool for Flash Cache database"
-version = { workspace = true }
-authors = { workspace = true }
-edition = { workspace = true }
-license = { workspace = true }
-repository = { workspace = true }
+license = "MIT"
+repository = "https://github.com/bbhcoder/flashCache"
 readme = "../README.md"
 
 [dependencies]
