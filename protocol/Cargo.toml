@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 description = "RESP protocol parser for Flash Cache database"
 license = "MIT"
+readme = "../README.md"
 
 [dependencies]
 core.workspace = true

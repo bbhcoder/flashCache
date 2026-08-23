@@ -6,6 +6,7 @@ authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 description = "Command dispatcher and execution engine for Flash Cache"
 license = "MIT"
 repository = "https://github.com/bbhcoder/flashCache"
+readme = "../README.md"
 
 [dependencies]
 core = { workspace = true }

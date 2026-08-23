@@ -6,6 +6,7 @@ authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 description = "Network layer and TCP workers for Flash Cache database"
 license = "MIT"
 repository = "https://github.com/bbhcoder/flashCache"
+readme = "../README.md"
 
 [dependencies]
 tokio = { version = "1", features = ["full"] }
