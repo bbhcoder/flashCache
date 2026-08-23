@@ -100,6 +100,27 @@ pub fn execute(cmd: Command, state: &DbState, ctx: &mut Context) -> Result<Strin
                 Err(e) => Err(FlashError::InvalidProtocol(format!("ERR {}", e))),
             }
         }
+        "AUTOSCALE" => {
+            require_permission(state, ctx, "admin:", Permission::Admin)?;
+            if cmd.args.len() < 2 {
+                return Err(FlashError::InvalidProtocol("ERR syntax error".into()));
+            }
+            
+            let direction = cmd.args[0].to_uppercase();
+            let value: usize = cmd.args[1].parse().map_err(|_| FlashError::InvalidProtocol("ERR invalid integer".into()))?;
+
+            match direction.as_str() {
+                "UP" => {
+                    state.scale_up_threshold.store(value, std::sync::atomic::Ordering::Relaxed);
+                    Ok("OK".to_string())
+                },
+                "DOWN" => {
+                    state.scale_down_threshold.store(value, std::sync::atomic::Ordering::Relaxed);
+                    Ok("OK".to_string())
+                },
+                _ => Err(FlashError::InvalidProtocol("ERR unknown autoscale parameter".into()))
+            }
+        }
         _ => Err(FlashError::InvalidProtocol(format!("ERR unknown command '{}'", cmd.name))),
     }
 }

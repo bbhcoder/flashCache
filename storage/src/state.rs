@@ -12,6 +12,8 @@ pub struct DbState {
     pub acl: RwLock<AclManager>,
     pub cluster: RwLock<Cluster>,
     pub req_counter: AtomicUsize,
+    pub scale_up_threshold: AtomicUsize,
+    pub scale_down_threshold: AtomicUsize,
     pub aof: Aof,
 }
 
@@ -28,6 +30,8 @@ impl DbState {
             acl: RwLock::new(AclManager::new()),
             cluster: RwLock::new(Cluster::new(me)),
             req_counter: AtomicUsize::new(0),
+            scale_up_threshold: AtomicUsize::new(5000),
+            scale_down_threshold: AtomicUsize::new(1000),
             aof: Aof::new(&aof_path),
         }
     }

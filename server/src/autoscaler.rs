@@ -2,6 +2,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use storage::DbState;
 use tokio::time;
+use std::sync::atomic::Ordering;
 
 // برای تست دستی، آستانه‌ها رو خیلی پایین در نظر گرفتیم
 const SCALE_UP_THRESHOLD: usize = 5; 
@@ -15,8 +16,11 @@ pub async fn start_autoscaler(state: Arc<DbState>) {
 
     loop {
         interval.tick().await;
-        let qps = state.reset_req(); // گرفتن درخواست‌های ۱ ثانیه اخیر و ریست کردنش
+        let qps = state.reset_req();
         
+        let _up_threshold = state.scale_up_threshold.load(Ordering::Relaxed);
+        let _down_threshold = state.scale_down_threshold.load(Ordering::Relaxed);
+
         if qps >= SCALE_UP_THRESHOLD {
             let new_node = format!("127.0.0.1:{}", next_node_port);
             println!("⚠️ HIGH LOAD DETECTED ({} req/sec) -> Scaling UP: {}", qps, new_node);
