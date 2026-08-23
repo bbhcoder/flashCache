@@ -1,4 +1,12 @@
+[workspace.package]
+version = "0.1.0"
+authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/ArsalanShoaei/flashCache"
+
 [workspace]
+
 members = [
     "core", "protocol", "storage", "exec", 
     "net", "server", "cli", "sdk", "bench"

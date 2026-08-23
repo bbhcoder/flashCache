@@ -1,11 +1,11 @@
 [package]
 name = "flash-cache-server"
-version = "0.1.0"
-edition = "2021"
-authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 description = "Main server executable and cluster node for Flash Cache"
-license = "MIT"
-repository = "https://github.com/bbhcoder/flashCache"
+version = { workspace = true }
+authors = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
 readme = "../README.md"
 
 [dependencies]
