@@ -1,0 +1,50 @@
+name: Build and Release Flash Cache
+
+on:
+  push:
+    tags:
+      - 'v*' # فقط وقتی تگ ورژن (مثل v0.1.2) بزنی اجرا میشه
+
+jobs:
+  release:
+    name: Release on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: flash-cache-linux
+            asset_name: flash-cache-linux.tar.gz
+          - os: macos-latest
+            artifact_name: flash-cache-macos
+            asset_name: flash-cache-macos.tar.gz
+          - os: windows-latest
+            artifact_name: flash-cache-windows
+            asset_name: flash-cache-windows.zip
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Server and CLI
+        run: cargo build --release -p flash-cache-server -p flash-cache-cli
+
+      - name: Package for Linux & macOS
+        if: matrix.os != 'windows-latest'
+        run: |
+          tar -czvf ${{ matrix.asset_name }} -C target/release flash-cache-server flash-cache-cli
+
+      - name: Package for Windows
+        if: matrix.os == 'windows-latest'
+        run: |
+          Compress-Archive -Path target/release/flash-cache-server.exe, target/release/flash-cache-cli.exe -DestinationPath ${{ matrix.asset_name }}
+
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
