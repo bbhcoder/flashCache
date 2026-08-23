@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "core", "protocol", "storage", "exec", 
+    "net", "server", "cli", "sdk", "bench"
+]
+resolver = "2"
+
+[workspace.dependencies]
+core = { package = "flash-cache-core", path = "core", version = "0.1.0" }
+protocol = { package = "flash-cache-protocol", path = "protocol", version = "0.1.0" }
+storage = { package = "flash-cache-storage", path = "storage", version = "0.1.0" }
+exec = { package = "flash-cache-exec", path = "exec", version = "0.1.0" }
+net = { package = "flash-cache-net", path = "net", version = "0.1.0" }

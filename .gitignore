@@ -1,0 +1,15 @@
+/target/
+**/*.rs.bk
+*.fdb
+*.aof
+/sdk/node_modules/
+/sdk/*.node
+/sdk/*.tgz
+EOFcat << 'EOF' > .gitignore
+/target/
+**/*.rs.bk
+*.fdb
+*.aof
+/sdk/node_modules/
+/sdk/*.node
+/sdk/*.tgz

@@ -1,0 +1,8 @@
+[package]
+name = "flash-cache-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
+description = "Core types, commands, and error handling for Flash Cache database"
+license = "MIT"
+repository = "https://github.com/bbhcoder/flashCache"

@@ -1,0 +1,11 @@
+[package]
+name = "flash-cache-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
+description = "Command Line Interface (CLI) for Flash Cache database"
+license = "MIT"
+repository = "https://github.com/bbhcoder/flashCache"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

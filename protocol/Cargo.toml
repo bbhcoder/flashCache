@@ -1,0 +1,10 @@
+[package]
+name = "flash-cache-protocol"
+version = "0.1.0"
+edition = "2021"
+authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
+description = "RESP protocol parser for Flash Cache database"
+license = "MIT"
+
+[dependencies]
+core.workspace = true
