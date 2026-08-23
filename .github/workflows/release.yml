@@ -3,7 +3,11 @@ name: Build and Release Flash Cache
 on:
   push:
     tags:
-      - 'v*' # فقط وقتی تگ ورژن (مثل v0.1.2) بزنی اجرا میشه
+      - 'v*'
+
+# این بخش مجوز نوشتن (ساخت ریلیز) رو به اکشن می‌ده
+permissions:
+  contents: write
 
 jobs:
   release:
