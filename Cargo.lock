@@ -80,25 +80,25 @@ dependencies = [
 
 [[package]]
 name = "flash-cache-bench"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "tokio",
 ]
 
 [[package]]
 name = "flash-cache-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "tokio",
 ]
 
 [[package]]
 name = "flash-cache-core"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "flash-cache-exec"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flash-cache-core",
  "flash-cache-storage",
@@ -107,7 +107,7 @@ dependencies = [
 
 [[package]]
 name = "flash-cache-net"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flash-cache-core",
  "flash-cache-exec",
@@ -118,14 +118,14 @@ dependencies = [
 
 [[package]]
 name = "flash-cache-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flash-cache-core",
 ]
 
 [[package]]
 name = "flash-cache-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flash-cache-exec",
  "flash-cache-net",
@@ -136,7 +136,7 @@ dependencies = [
 
 [[package]]
 name = "flash-cache-storage"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bincode",
  "flash-cache-core",
