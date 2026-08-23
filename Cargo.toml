@@ -3,7 +3,7 @@ version = "0.1.1"
 authors = ["Arsalan Shoaei <arsalanshoaei@gmail.com>"]
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/ArsalanShoaei/flashCache"
+repository = "https://github.com/bbhcoder/flashCache"
 
 [workspace]
 
